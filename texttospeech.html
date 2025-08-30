@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #container{
+        align-items: center;
+        font-size: xx-large;
+        background-color: lightblue;
+        padding: 20px;
+        border-radius: 50px;
+        position: absolute;
+        left: 30%;
+        top: 10%;
+        width: 40%;
+        height: 60%;
+    }
+    #textospeech{
+        width: 80%;
+        height: 50%;
+        color: darkblue;
+    }
+
+</style>
+<body>
+    <div id="container">
+        <h1>Text To speech</h1>
+        <textarea id="textospeech" placeholder="Enter the text ....."></textarea>
+        <button onclick="speaktotext()"> Speak</button>
+    </div>
+    <script>
+        var speech=new SpeechSynthesisUtterance();
+        function speaktotext(){
+            var textospeech=document.getElementById('textospeech').value;
+            if(textospeech.trim()!==""){
+                speech.text=textospeech;
+                speech.rate=1;
+                speech.volume=10;
+                speech.pitch=2;
+                window.speechSynthesis.speak(speech);
+            }
+            else{
+                aler("Please enter the Text....");
+            }
+        }
+    </script>
+</body>
+</html>
